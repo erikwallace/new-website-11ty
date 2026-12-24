@@ -4,10 +4,12 @@
 		{% include 'header.njk' %}
 		<main id="main-content" class="page-main">
             <article class="section-padding">
-				<div class="wrapper flow">
+				<div class="wrapper flow animate-in">
 					{{ content | safe }}
 				</div>
             </article>
+			<!-- Inline, so content is hidden before the browser first draws it -->
+			<script>{% include 'reveal.js' %}</script>
 			{% include 'footer.njk' %}
         </main>
     </div>

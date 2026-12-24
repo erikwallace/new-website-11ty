@@ -8,4 +8,10 @@
     <meta name="description" content="{{description}}">
     <meta name="keywords" content="{{keywords}}">
     <link href="/assets/css/main.css" rel="stylesheet">
+    <script>
+        // Hides animated content from the first frame; reveal.js takes over from here.
+        if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.documentElement.classList.add('can-reveal');
+        }
+    </script>
 </head>
