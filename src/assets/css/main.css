@@ -9,7 +9,6 @@
  * 6.0 - FOOTER
  * 7.0 - UTILITIES
  * 8.0 - THEME
- * 9.0 - TRANSITION
  * 10.0 - BOOK LIST
  */
 
@@ -60,6 +59,11 @@
     --spacing-xl: clamp(1.95rem, 1.56vw + 1.56rem, 2.81rem);
     --spacing-xxl: clamp(2.44rem, 2.38vw + 1.85rem, 3.75rem);
     --spacing-xxxl: clamp(3.05rem, 3.54vw + 2.17rem, 5rem);
+
+    --button-bg: var(--carbon-gradient-dark);
+    --button-bg-hover: hsl(from var(--carbon-gradient-dark) h s calc(l - 10));
+    --button-border-color: var(--carbon-gradient-dark);
+    --button-text: white;
 }
 
 
@@ -407,6 +411,33 @@ nav > p {
   font-size: var(--font-size-md);
 }
 
+.button {
+    align-items: center;
+    background: var(--button-bg);
+    border-color: var(--button-border-color, var(--color-mid));
+    border-radius: var(--button-radius, var(--radius));
+    border-style: var(--button-border-style, solid);
+    border-width: var(--button-border-width, var(--stroke-weight-heavy));
+    box-shadow: var(--button-box-shadow, none);
+    color: var(--button-text, var(--color-surface-text));
+    cursor: pointer;
+    display: inline-flex;
+    font-family: var(--fon);
+    font-family: var(--button-font-family, inherit);
+    font-size: var(--button-font-size, var(--size-step--1));
+    font-weight: var(--button-font-weight, var(--font-weight-emphasis));
+    gap: var(--button-gap, var(--gutter));
+    justify-content: center;
+    line-height: 1;
+    padding: var(--button-padding, var(--space-2xs, .8em) var(--space-m, 2em));
+    text-decoration: none;
+    text-box: trim-both cap alphabetic;
+}
+
+.button:hover {
+  background: var(--button-bg-hover);
+}
+
  /* nav {
     display: flex;
     flex-wrap: wrap;
@@ -506,25 +537,6 @@ form .row * + * {
         --color-base: #222;
         --color-base: #ccc;
     }
-
-@view-transition {
-  navigation: auto;
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: fade 0.3s ease both;
-}
-
-/*
- * 9.0 - TRANSITION
- * https://www.jonoalderson.com/conjecture/its-time-for-modern-css-to-kill-the-spa/
- */
-
-@keyframes fade {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
 }
 
 /*
@@ -587,4 +599,23 @@ form .row * + * {
     p {
       line-height: 1.4;
     }
+}
+
+/*
+ * Scroll animation. The classes are added by /src/_includes/reveal.js, so content
+ * stays visible without JavaScript or when reduced motion is turned on.
+ */
+@media screen {
+  .can-reveal .animate-in:not(.is-ready),
+  .reveal {
+    opacity: .01;
+  }
+  .reveal.is-visible {
+    animation: fade-in-left 500ms ease-out both;
+  }
+}
+
+@keyframes fade-in-left {
+  from { opacity: .01; transform: translateX(20px); }
+  to   { opacity: 1; }
 }
